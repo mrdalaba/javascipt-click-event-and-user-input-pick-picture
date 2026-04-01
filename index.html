@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Switcher</title>
+
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        img {
+            width: 200px;
+            display: block;
+            margin: 10px auto;
+        }
+
+        button {
+            margin: 5px;
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        .choices {
+            margin-top: 15px;
+        }
+
+        #result {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Pick an Image</h1>
+
+    <img id="pic" src="apple.png">
+
+    <button onclick="changeImg('apple.png')">Apple</button>
+    <button onclick="changeImg('orange.png')">Orange</button>
+    <button onclick="changeImg('pear.png')">Pear</button>
+
+    <!-- Checkboxes -->
+    <div class="choices">
+        <label><input type="checkbox" id="apple"> Apple</label>
+        <label><input type="checkbox" id="orange"> Orange</label>
+        <label><input type="checkbox" id="pear"> Pear</label>
+    </div>
+
+    <!-- Submit Button -->
+    <button onclick="checkFruit()">Submit</button>
+
+    <!-- Result Text -->
+    <p id="result"></p>
+</div>
+
+<script>
+function changeImg(image) {
+    document.getElementById("pic").src = image;
+}
+
+function checkFruit() {
+    let message = "You like: ";
+
+    let selected = [];
+
+    if (document.getElementById("apple").checked) {
+        selected.push("apple");
+    }
+    if (document.getElementById("orange").checked) {
+        selected.push("orange");
+    }
+    if (document.getElementById("pear").checked) {
+        selected.push("pear");
+    }
+
+    if (selected.length === 0) {
+        message = "You didn't pick anything!";
+    } else {
+        message += selected.join(", ");
+    }
+
+    document.getElementById("result").textContent = message;
+}
+</script>
+
+</body>
+</html>
